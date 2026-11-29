@@ -22,5 +22,18 @@
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.snpdental.com"
+        }
+      ],
+      "destination": "https://snpdental.com/:path*",
+      "permanent": true
+    }
   ]
 }
