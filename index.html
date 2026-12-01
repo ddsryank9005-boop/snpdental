@@ -633,6 +633,8 @@ html[lang="en"] .nav a{white-space:nowrap;padding:8px 11px}
 @media (min-width:721px) and (max-width:1180px){.care-list li{padding-right:64px}}
 .care-list a{color:inherit;text-decoration:none}.care-list a:hover{text-decoration:underline;text-underline-offset:5px}.care-list li em a{color:var(--muted)}
 .care-list li.cv{white-space:nowrap}
+.care-list li.cv em.pbadge{align-self:center;background:color-mix(in srgb,var(--g) 9%,#fff);border-radius:999px;padding:5px 14px;font-weight:500}.care-list li.cv em.pbadge a{color:var(--g)}
+@media (max-width:720px){.care-list li.cv em.pbadge{font-size:14px;padding:4px 12px}}
 @media (max-width:720px){.care-list li.cv{gap:8px;font-size:min(18px,4vw)}.care-list li.cv em{font-size:min(15.5px,2.7vw)}}
 </style>
 </head>
@@ -731,7 +733,7 @@ html[lang="en"] .nav a{white-space:nowrap;padding:8px 11px}
       <div class="card rv">
         <h3>진료 항목</h3>
         <ul class="care-list">
-          <li class="cv"><a href="preventive-care.html">건강보험 충치치료</a><em><a href="preventive-care.html">치아당 1만원대</a> · <a href="preventive-care.html">글라스 아이오노머(GI)</a></em></li>
+          <li class="cv"><a href="preventive-care.html">건강보험 충치치료</a><em class="pbadge"><a href="preventive-care.html">치아당 1만원대</a></em></li>
           <li><span>스케일링 · 잇몸치료 · <a href="stain-removal.html">착색제거</a></span></li>
           <li>성인 충치예방 <em>홈메우기 · 불소도포</em></li>
           <li>충치치료 <em>인레이 · 레진</em></li>
