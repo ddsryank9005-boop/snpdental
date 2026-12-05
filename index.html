@@ -638,7 +638,23 @@ html[lang="en"] .nav a{white-space:nowrap;padding:8px 11px}
 @media (max-width:720px){.care-list li.cv{gap:8px;font-size:min(18px,4vw)}.care-list li.cv em{font-size:min(15.5px,2.7vw)}}
 .hl{font-weight:700;color:var(--g-deep);background:linear-gradient(transparent 55%,#cde0d4 55%);padding:0 4px}.lead img.nv{display:inline-block;height:1.05em;width:auto;vertical-align:-.18em;margin:0 4px 0 0;max-width:none}.lead b{font-weight:700;color:var(--g-deep)}
 @keyframes fxrev{0%{clip-path:inset(0 100% 0 0);transform:translateY(8px)}18%,90%{clip-path:inset(0 0 0 0);transform:none}100%{clip-path:inset(0 0 0 0);transform:none}}@keyframes fxhl{0%,16%{background-size:0 100%}38%,100%{background-size:100% 100%}}.steps .fx{display:inline-block;padding:0 4px;background:linear-gradient(transparent 58%,#cde0d4 58%) no-repeat;background-size:0 100%;animation:fxrev 5s ease-out infinite,fxhl 5s ease-out infinite}@media (prefers-reduced-motion:reduce){.steps .fx{animation:none;background-size:100% 100%}}
-.care-list li>em,.care-list li>.pbadge{margin-left:auto}.nw{white-space:nowrap}@media(max-width:640px){.care-list li.cv{align-items:center;column-gap:10px}.care-list li.cv .pbadge{padding:4px 10px;font-size:13px;flex-shrink:0}}@media(max-width:350px){.care-list li{flex-wrap:wrap;column-gap:12px;row-gap:4px}.care-list li>em,.care-list li>.pbadge{max-width:100%}}</style>
+.care-list li>em,.care-list li>.pbadge{margin-left:auto}.nw{white-space:nowrap}@media(max-width:640px){.care-list li.cv{align-items:center;column-gap:10px}.care-list li.cv .pbadge{padding:4px 10px;font-size:13px;flex-shrink:0}}@media(max-width:350px){.care-list li{flex-wrap:wrap;column-gap:12px;row-gap:4px}.care-list li>em,.care-list li>.pbadge{max-width:100%}}
+.fv{margin:0 0 var(--gap);background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 26px 50px -38px rgba(20,32,27,.38);padding:clamp(28px,3.2vw,42px) clamp(26px,3.4vw,44px)}
+.fv-h{font-size:clamp(22px,2.2vw,27px);font-weight:700;color:var(--g);letter-spacing:-.035em;padding-bottom:16px;border-bottom:2px solid var(--g)}
+.fv-row{display:grid;grid-template-columns:150px 1fr auto;gap:8px 28px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.fv-tag{font-size:15px;font-weight:500;color:var(--g-sub);letter-spacing:-.01em}
+.fv-steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:19px;font-weight:500;color:var(--ink)}
+.fv-steps i{font-style:normal;color:var(--g-mist);font-weight:400}
+.fv-steps small{font-size:14px;color:var(--muted);font-weight:400;margin-left:2px}
+.fv-sub{grid-column:2/4;font-size:15px;color:var(--muted);margin-top:-2px}
+.fv-cost{text-align:right;white-space:nowrap;font-size:15px;color:var(--muted)}
+.fv-cost b{display:block;font-size:clamp(21px,2vw,25px);font-weight:700;color:var(--g);letter-spacing:-.03em;margin-top:2px}
+.fv-note{margin-top:16px;font-size:14.5px;color:var(--muted);line-height:1.6}
+.out-note{flex-wrap:wrap}.out-note>span{flex:1}
+.ref-steps{flex-basis:100%;list-style:none;margin:16px 0 0 36px;padding-top:14px;border-top:1px solid rgba(245,243,236,.22);counter-reset:rs;font-size:16.5px;font-weight:400;line-height:1.6}
+.ref-steps li{counter-increment:rs;display:flex;gap:10px;padding:4px 0}
+.ref-steps li::before{content:counter(rs);flex:none;width:21px;height:21px;margin-top:3px;border-radius:50%;border:1px solid rgba(245,243,236,.6);font-size:12px;display:grid;place-items:center}
+@media(max-width:720px){.fv-row{grid-template-columns:1fr;gap:8px}.fv-sub{grid-column:1}.fv-cost{text-align:left}.fv-cost b{display:inline;margin-left:6px}.fv-steps{font-size:17px}.ref-steps{margin-left:0;font-size:15.5px}}</style>
 </head>
 <body class="intro-open">
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="에스앤피 치과의원 인트로">
@@ -730,6 +746,21 @@ html[lang="en"] .nav a{white-space:nowrap;padding:8px 11px}
   <div class="care-bg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head care-head"><div class="titled"><h2 class="h2 rv care-h">더하지 않아서 정직합니다<br>꼭 필요한 치료를 건강보험 기준 안에서 합니다</h2><p class="care-sub">근거에 따라, 필요한 만큼만 치료합니다</p></div></div>
+    <div class="fv rv" id="first-visit">
+      <h3 class="fv-h">처음 오시면 보통 이렇게 진행됩니다</h3>
+      <div class="fv-row">
+        <span class="fv-tag">첫 방문</span>
+        <div class="fv-steps">진찰 <i>·</i> 파노라마 촬영<small>(선택)</small> <i>·</i> 스케일링</div>
+        <div class="fv-cost">본인부담금<b>약 2만 원</b></div>
+        <p class="fv-sub">파노라마 촬영 시 9,000원 ~ 1만 원이 추가됩니다.</p>
+      </div>
+      <div class="fv-row">
+        <span class="fv-tag">충치가 있다면</span>
+        <div class="fv-steps">건강보험 충치치료</div>
+        <div class="fv-cost">치아 1개당 본인부담금<b>약 1만 원</b></div>
+      </div>
+      <p class="fv-note">건강보험 기준이며, 연령 · 초진 여부 · 진료 내용에 따라 달라질 수 있습니다.</p>
+    </div>
     <div class="care-grid">
       <div class="card rv">
         <h3>진료 항목</h3>
@@ -751,7 +782,7 @@ html[lang="en"] .nav a{white-space:nowrap;padding:8px 11px}
           <li>의식하 진정요법(수면치료)</li>
           <li>교정 · 복잡근관치료</li>
         </ul>
-        <p class="out-note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>진료 중 위 치료가 필요하다고 판단되면, <br>전문 · 협력 의료기관으로 안내해 드립니다.</span></p>
+        <div class="out-note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>진료 중 위 치료가 필요하다고 판단되면, <br>전문 · 협력 의료기관으로 안내해 드립니다.</span><ol class="ref-steps"><li>왜 그 진료가 필요한지 먼저 설명드립니다.</li><li>동의하시면 적합한 전문 의료기관을 안내합니다.</li><li>진료 자료와 의뢰서를 미리 준비해 드립니다. 몸만 가시면 됩니다.</li></ol></div>
       </div>
     </div>
     <a class="tn-link rv" href="treatment-notice.html" target="_blank" rel="noopener"><span class="tx">치료 후 나타날 수 있는 변화와 관리 방법을 안내드립니다.</span><span class="bt">치료 후 주의사항<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
