@@ -1101,7 +1101,7 @@ window.SNP_I18N={en:{"다른 일정에 영향주지 않고, ": "Without disrupti
     if(port&&poster)poster.src=poster.dataset.port;
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const src=port?v.dataset.port:v.dataset.land;
-    const start=u=>{v.addEventListener('loadedmetadata',()=>{try{v.currentTime=.45}catch(e){}},{once:true});v.src=u;v.addEventListener('playing',()=>{v.classList.add('ready');v.parentElement.parentElement.classList.add('playing');},{once:true});const p=v.play();p&&p.catch(()=>{});};
+    const start=u=>{v.muted=true;v.defaultMuted=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.addEventListener('loadedmetadata',()=>{try{v.currentTime=.45}catch(e){}},{once:true});v.src=u;v.addEventListener('playing',()=>{v.classList.add('ready');v.parentElement.parentElement.classList.add('playing');},{once:true});const tryPlay=()=>{if(!v.paused)return;const p=v.play();p&&p.catch(()=>{});};tryPlay();v.addEventListener('canplay',tryPlay);const evs=['touchend','pointerup','click','keydown'];evs.forEach(e=>addEventListener(e,tryPlay,{passive:true}));v.addEventListener('playing',()=>evs.forEach(e=>removeEventListener(e,tryPlay)),{once:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden)tryPlay();});addEventListener('pageshow',tryPlay);};
     if(src.startsWith('data:')){fetch(src).then(r=>r.blob()).then(b=>start(URL.createObjectURL(b))).catch(()=>start(src));}else start(src);
     return;
     v.addEventListener('loadedmetadata',()=>{try{v.currentTime=1.6}catch(e){}},{once:true});
