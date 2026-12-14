@@ -1177,5 +1177,39 @@ window.SNP_I18N={en:{"다른 일정에 영향주지 않고, ": "Without disrupti
   ca&&ca.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('서울특별시 서초구 서초대로56길 22, 402호');toast((window.snpTr||(x=>x))('주소를 복사했습니다'));}catch(e){toast('서울특별시 서초구 서초대로56길 22, 402호');}});
 })();
 </script>
+<!-- 12월 선물 팝업 -->
+<style>
+.gp{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;background:rgba(8,14,11,.66)}
+.gp.on{display:flex}
+.gp-box{width:100%;max-width:520px;max-height:100%;display:flex;flex-direction:column;background:#f7f6f2;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.gp-box img{display:block;width:100%;height:auto;min-height:0;object-fit:contain}
+.gp-bar{display:flex;border-top:1px solid #e0e2dc;flex:none}
+.gp-bar button{min-height:52px;border:0;font:inherit;font-size:15px;cursor:pointer}
+.gp-bar .gp-today{flex:1;background:#f7f6f2;color:#4d5a53;border-right:1px solid #e0e2dc}
+.gp-bar .gp-close{flex:0 0 116px;background:#2d4a3e;color:#fff;font-weight:700}
+</style>
+<div class="gp" id="giftPop" role="dialog" aria-modal="true" aria-label="12월 에스앤피치과가 드리는 선물">
+  <div class="gp-box">
+    <img src="img/popup-dec.jpg" width="960" height="960" alt="12월, 에스앤피치과가 드리는 선물. 원장이 직접 하는 보험 스케일링 진찰료 포함 2만 원 이내, 건강보험 잇몸치료 최대 3만원대, 건강보험 충치치료 치아당 약 1만 원, 시린이 치료 치아당 약 1만 원. 건강보험 기준, 변동 가능.">
+    <div class="gp-bar"><button type="button" class="gp-today" id="giftToday">오늘은 더 이상 보지 않기</button><button type="button" class="gp-close" id="giftClose">닫기</button></div>
+  </div>
+</div>
+<script>
+(function(){
+  const pop=document.getElementById('giftPop');if(!pop)return;
+  const KEY='snp-gift-hide';
+  const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');};
+  let hidden=false;try{hidden=localStorage.getItem(KEY)===today();}catch(e){}
+  if(hidden)return;
+  const hide=()=>{pop.classList.remove('on');document.removeEventListener('keydown',esc);};
+  const esc=ev=>{if(ev.key==='Escape')hide();};
+  const show=()=>{pop.classList.add('on');document.addEventListener('keydown',esc);};
+  document.getElementById('giftClose').addEventListener('click',hide);
+  document.getElementById('giftToday').addEventListener('click',()=>{try{localStorage.setItem(KEY,today());}catch(e){}hide();});
+  pop.addEventListener('click',ev=>{if(ev.target===pop)hide();});
+  const wait=()=>{if(!document.body.classList.contains('intro-open')){show();return true;}return false;};
+  if(!wait()){const mo=new MutationObserver(()=>{if(wait())mo.disconnect();});mo.observe(document.body,{attributes:true,attributeFilter:['class']});}
+})();
+</script>
 </body>
 </html>
