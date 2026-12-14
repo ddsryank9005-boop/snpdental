@@ -1179,19 +1179,20 @@ window.SNP_I18N={en:{"다른 일정에 영향주지 않고, ": "Without disrupti
 </script>
 <!-- 12월 선물 팝업 -->
 <style>
-.gp{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;background:rgba(8,14,11,.66)}
+.gp{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(8,14,11,.66)}
 .gp.on{display:flex}
-.gp-box{width:100%;max-width:520px;max-height:100%;display:flex;flex-direction:column;background:#f7f6f2;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.gp-box img{display:block;width:100%;height:auto;min-height:0;object-fit:contain}
-.gp-bar{display:flex;border-top:1px solid #e0e2dc;flex:none}
-.gp-bar button{min-height:52px;border:0;font:inherit;font-size:15px;cursor:pointer}
-.gp-bar .gp-today{flex:1;background:#f7f6f2;color:#4d5a53;border-right:1px solid #e0e2dc}
-.gp-bar .gp-close{flex:0 0 116px;background:#2d4a3e;color:#fff;font-weight:700}
+.gp-box{position:relative;container-type:inline-size;width:min(520px,100%,calc((100vh - 32px)*.925));border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.gp-box img{display:block;width:100%;height:auto}
+.gp-btns{position:absolute;left:0;right:0;top:88%;padding-right:10.2%;box-sizing:border-box;display:flex;justify-content:flex-end;gap:1.8cqw}
+.gp-btns button{height:6.9cqw;min-height:24px;border-radius:999px;font:inherit;font-size:3.1cqw;cursor:pointer;padding:0 3.6cqw;white-space:nowrap;line-height:1}
+.gp-today{border:1.5px solid #e6c27a;background:linear-gradient(#8a1424,#5e0c18);color:#f3d9a0;font-weight:500}
+.gp-close{border:1.5px solid #f3d9a0;background:linear-gradient(#f1d58e,#c99a43);color:#5e0c18;font-weight:700;padding:0 5cqw!important}
+@media (max-width:360px){.gp-btns button{font-size:11px}}
 </style>
 <div class="gp" id="giftPop" role="dialog" aria-modal="true" aria-label="12월 에스앤피치과가 드리는 선물">
   <div class="gp-box">
-    <img src="img/popup-dec.jpg" width="960" height="960" alt="12월, 에스앤피치과가 드리는 선물. 원장이 직접 하는 보험 스케일링 진찰료 포함 2만 원 이내, 건강보험 잇몸치료 최대 3만원대, 건강보험 충치치료 치아당 약 1만 원, 시린이 치료 치아당 약 1만 원. 건강보험 기준, 변동 가능.">
-    <div class="gp-bar"><button type="button" class="gp-today" id="giftToday">오늘은 더 이상 보지 않기</button><button type="button" class="gp-close" id="giftClose">닫기</button></div>
+    <img src="img/popup-dec2.jpg" width="960" height="1038" alt="12월, 에스앤피치과가 드리는 선물. 원장이 직접 하는 보험 스케일링 진찰료 포함 2만 원 이내, 건강보험 잇몸치료 최대 3만원대, 건강보험 충치치료 치아당 약 1만 원, 시린이 치료 치아당 약 1만 원. 건강보험 기준, 변동 가능.">
+    <div class="gp-btns"><button type="button" class="gp-today" id="giftToday">오늘은 더 이상 보지 않기</button><button type="button" class="gp-close" id="giftClose">닫기</button></div>
   </div>
 </div>
 <script>
