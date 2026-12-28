@@ -465,7 +465,7 @@ nav .logo{color:inherit}
  body{padding-bottom:74px}
 }
 .pill{cursor:pointer}
-#toTop{position:fixed;right:26px;bottom:26px;z-index:90;display:flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:99px;border:1px solid rgba(250,218,115,.7);background:rgba(20,44,32,.92);color:#f3ead2;font:700 15px/1 'Noto Sans KR','Noto Sans CJK KR',sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:.3s}
+#toTop{position:fixed;right:26px;bottom:26px;z-index:2147483000;display:flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:99px;border:1px solid rgba(250,218,115,.7);background:rgba(20,44,32,.92);color:#f3ead2;font:700 15px/1 'Noto Sans KR','Noto Sans CJK KR',sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:.3s}
 #toTop.on{opacity:1;visibility:visible;transform:none}
 @media(max-width:899px){#toTop{right:14px;bottom:86px;height:42px;padding:0 15px;font-size:13.5px}}
 .sfoot{background:#16271d;color:#e9e2cc;padding:46px 22px 40px;font:400 14.5px/1.8 'Noto Sans KR','Noto Sans CJK KR',sans-serif;position:relative}
@@ -658,7 +658,7 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 <div class="mbar2"><a href="https://pf.kakao.com/_RGPWX" target="_blank" rel="noopener">카카오톡</a><a class="pri" href="https://map.naver.com/p/entry/place/1921024868?c=15.00,0,0,0,dh&amp;placePath=%2Fhome%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202612051309%26locale%3Dko%26svcName%3Dmap_pcv5" target="_blank" rel="noopener">온라인 예약하기</a></div>
 <script>(function(){
 (function(){var n=document.querySelector('nav');if(!n)return;n.parentNode.classList.add('navhost');var ph=document.createElement('div');n.parentNode.insertBefore(ph,n);var cs=getComputedStyle(n);ph.style.cssText='height:'+n.offsetHeight+'px;margin:'+cs.margin+';flex:none';
-var ivory=!!document.querySelector('.pgw.ivory'),hero=!!document.getElementById('hero');n.classList.add('fx',hero?'hr':(ivory?'iv':'dk'));
+var ivory=!!(document.querySelector('.pgw')||document.body).classList.contains('ivory'),hero=!!document.getElementById('hero');n.classList.add('fx',hero?'hr':(ivory?'iv':'dk'));
 function sz(){if(!n.classList.contains('open')){ph.style.height=Math.max(n.offsetHeight,0)+'px'}}
 addEventListener('resize',sz);setTimeout(sz,300);})();
 (function(){var n=document.querySelector('nav.fx');if(!n)return;var lk=n.querySelector('.links'),lg=n.querySelector('.logo');function p(){if(innerWidth<900){lk.style.removeProperty('margin-left');return}var t;var h=document.querySelector('.card h2');if(document.getElementById('hero')&&h){var r=document.createRange();r.selectNodeContents(h);t=r.getBoundingClientRect().left}else t=innerWidth*.675;var ml=t-lk.offsetWidth-lg.getBoundingClientRect().right;var ct=n.querySelector('.cta3');var cs=getComputedStyle(n);var mx=(n.getBoundingClientRect().right-parseFloat(cs.paddingRight)-ct.offsetWidth)-18-lk.offsetWidth-lg.getBoundingClientRect().right;lk.style.setProperty('margin-left',Math.max(16,Math.round(Math.min(ml,mx)))+'px','important')}
