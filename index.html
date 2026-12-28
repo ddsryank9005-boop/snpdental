@@ -175,7 +175,7 @@ if(!window.__manual){const t0=performance.now();(function loop(){window.__frame(
 <div class="sheet" id="sheet-cert" role="dialog" aria-modal="true" aria-label="제증명 비용 안내"><div class="dim"></div><div class="box"><button class="x" type="button" aria-label="닫기">×</button><h2>제증명 비용 안내</h2><p class="sub">발급에 필요한 비용입니다.</p>
 <table><caption>제증명</caption><thead><tr><th>항목</th><th style="text-align:right">비용</th></tr></thead><tbody><tr><td>진단서</td><td class="price">1,000원</td></tr><tr><td>진료의뢰서</td><td class="price">1,000원</td></tr><tr><td>진료 · 통원확인서</td><td class="price">1,000원</td></tr><tr><td>진료기록부 사본<small>1–5매 장당 1,000원 · 6매부터 장당 100원</small></td><td class="price">장당 1,000원 / 100원</td></tr></tbody></table></div></div>
 <div class="sheet" id="sheet-feedback" role="dialog" aria-modal="true" aria-label="feedback"><div class="dim"></div><div class="box"><button class="x" type="button" aria-label="닫기">×</button><h2>feedback</h2><p class="sub">보내 주신 분이 동의하시면, 의견과 병원의 답변을 이곳에 게시합니다.</p><div class="empty">아직 게시된 글이 없습니다.</div></div></div>
-<div class="sheet" id="sheet-privacy" role="dialog" aria-modal="true" aria-label="개인정보처리방침"><div class="dim"></div><div class="box"><button class="x" type="button" aria-label="닫기">×</button><h2>개인정보처리방침</h2><p class="sub">기존 페이지의 방침 전문을 그대로 옮겨 실을 자리입니다.</p></div></div>
+<div class="sheet" id="sheet-privacy" role="dialog" aria-modal="true" aria-label="개인정보처리방침"><div class="dim"></div><div class="box"><button class="x" type="button" aria-label="닫기">×</button><h2>개인정보처리방침</h2></div></div>
 <a id="toTop" href="#" role="button" aria-label="맨 위로 돌아가기">↑ 맨 위로 돌아가기</a>
 <div class="mbar2"><a href="https://pf.kakao.com/_RGPWX" target="_blank" rel="noopener">카카오톡</a><a class="pri" href="https://map.naver.com/p/entry/place/1921024868?c=15.00,0,0,0,dh&amp;placePath=%2Fhome%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202612051309%26locale%3Dko%26svcName%3Dmap_pcv5" target="_blank" rel="noopener">온라인 예약하기</a></div>
 <script>(function(){
@@ -187,38 +187,4 @@ document.querySelectorAll('[data-sheet]').forEach(function(x){x.addEventListener
 document.querySelectorAll('.sheet').forEach(function(s){s.querySelector('.x').onclick=s.querySelector('.dim').onclick=function(){s.classList.remove('on')}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.sheet.on').forEach(function(s){s.classList.remove('on')})});
 document.querySelectorAll('[data-copy]').forEach(function(x){x.addEventListener('click',function(e){e.preventDefault();var v=x.dataset.copy;var o=x.textContent;function ok(){x.textContent='복사되었습니다';setTimeout(function(){x.textContent=o},1500)}if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok);else{var a=document.createElement('textarea');a.value=v;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}})});
-})();</script><!-- 12월 선물 팝업 -->
-<style>
-.gp{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(8,14,11,.66)}
-.gp.on{display:flex}
-.gp-box{position:relative;container-type:inline-size;width:min(540px,100%,calc((100vh - 32px - 52px)));border-radius:16px;overflow:hidden;background:#0d1b14;box-shadow:0 18px 50px rgba(0,0,0,.5)}
-.gp-box img{display:block;width:100%;height:auto}
-.gp-btns{display:flex;justify-content:flex-end;gap:6px;padding:8px 10px;background:#0d1b14}
-.gp-btns button{height:30px;border-radius:999px;font:inherit;font-size:12px;cursor:pointer;padding:0 12px;white-space:nowrap;line-height:1;border:1px solid #4a6450;color:#9bb394;background:rgba(120,150,110,.12)}
-.gp-btns button:hover{background:rgba(130,165,120,.24);color:#cfe0c8}
-@media (max-width:420px){.gp-btns button{height:26px;font-size:10.5px}}
-</style>
-<div class="gp" id="giftPop" role="dialog" aria-modal="true" aria-label="12월 에스앤피치과가 드리는 선물">
-  <div class="gp-box">
-    <img src="img/popup-dec4.jpg" width="1200" height="1200" alt="에스앤피 건강보험 진료 안내. 원장이 직접 하는 보험 스케일링 진찰료 포함 2만 원 이내, 건강보험 잇몸치료 최대 3만원대, 건강보험 충치치료 치아당 약 1만 원, 시린이 치료 치아당 약 1만 원. 건강보험 기준, 변동 가능.">
-    <div class="gp-btns"><button type="button" class="gp-today" id="giftToday">오늘은 더 이상 보지 않기</button><button type="button" class="gp-close" id="giftClose">닫기</button></div>
-  </div>
-</div>
-<script>
-(function(){
-  const pop=document.getElementById('giftPop');if(!pop)return;
-  const KEY='snp-gift-hide';
-  const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');};
-  let hidden=false;try{hidden=localStorage.getItem(KEY)===today();}catch(e){}
-  if(hidden)return;
-  const hide=()=>{pop.classList.remove('on');document.removeEventListener('keydown',esc);};
-  const esc=ev=>{if(ev.key==='Escape')hide();};
-  const show=()=>{pop.classList.add('on');document.addEventListener('keydown',esc);};
-  document.getElementById('giftClose').addEventListener('click',hide);
-  document.getElementById('giftToday').addEventListener('click',()=>{try{localStorage.setItem(KEY,today());}catch(e){}hide();});
-  pop.addEventListener('click',ev=>{if(ev.target===pop)hide();});
-  const wait=()=>{if(!document.body.classList.contains('intro-open')){show();return true;}return false;};
-  if(!wait()){const mo=new MutationObserver(()=>{if(wait())mo.disconnect();});mo.observe(document.body,{attributes:true,attributeFilter:['class']});}
-})();
-</script>
-</body></html>
+})();</script></body></html>
