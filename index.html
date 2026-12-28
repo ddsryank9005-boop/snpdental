@@ -79,11 +79,11 @@ nav .logo{color:inherit}
 #toTop.on{opacity:1;visibility:visible;transform:none}
 @media(max-width:899px){#toTop{right:14px;bottom:86px;height:42px;padding:0 15px;font-size:13.5px}}
 .sfoot{background:#16271d;color:#e9e2cc;padding:46px 22px 40px;font:400 14.5px/1.8 'Noto Sans KR','Noto Sans CJK KR',sans-serif;position:relative}
-.sfoot .w{max-width:1100px;margin:0 auto}
-.sfoot .br{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin-bottom:12px}.sfoot .br img{height:28px;width:auto}
+.sfoot .sw{max-width:1100px;margin:0 auto}
+.sfoot .sbr{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin-bottom:12px}.sfoot .sbr img{height:28px;width:auto}
 .sfoot dl{display:grid;grid-template-columns:auto 1fr;gap:2px 18px;margin-bottom:18px;opacity:.85}.sfoot dt{opacity:.7}
-.sfoot .fl{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:18px}.sfoot .fl a,.sfoot .fl button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:2px 0;border-bottom:1px solid rgba(233,226,204,.3)}
-.sfoot .cp{opacity:.55;font-size:13px}
+.sfoot .sfl{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:18px}.sfoot .sfl a,.sfoot .sfl button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:2px 0;border-bottom:1px solid rgba(233,226,204,.3)}
+.sfoot .scp{opacity:.55;font-size:13px}
 .sheet{position:fixed;inset:0;z-index:120;display:flex;justify-content:flex-end;visibility:hidden}.sheet.on{visibility:visible}
 .sheet .dim{position:absolute;inset:0;background:rgba(10,20,14,.55);opacity:0;transition:opacity .4s}.sheet.on .dim{opacity:1}
 .sheet .box{position:relative;width:min(640px,100%);height:100%;background:#f3ead2;color:#24342e;overflow:auto;transform:translateX(100%);transition:transform .45s;padding:56px 40px 80px;font-family:'Noto Sans KR','Noto Sans CJK KR',sans-serif}.sheet.on .box{transform:none}
@@ -92,7 +92,7 @@ nav .logo{color:inherit}
 .sheet table{width:100%;border-collapse:collapse;font-size:16.5px}.sheet caption{text-align:left;font-weight:700;padding-bottom:10px;border-bottom:2px solid #2f4a3b;color:#2f4a3b}
 .sheet th,.sheet td{padding:14px 6px;border-bottom:1px solid rgba(36,52,46,.18);text-align:left;vertical-align:top}.sheet th{font-weight:500;font-size:13.5px;opacity:.7}.sheet td.price{text-align:right;white-space:nowrap;font-weight:700}.sheet td small{display:block;opacity:.65;font-size:13.5px;margin-top:3px}
 .sheet .empty{padding:60px 20px;text-align:center;border:1px solid rgba(36,52,46,.25);opacity:.7;border-radius:4px}
-.mbar2{display:none}
+.sheet td.price{color:#24342e!important}.sheet h2{text-shadow:none!important;color:#24342e!important}.sheet td,.sheet th,.sheet caption{text-shadow:none!important}.mbar2{display:none}
 @media(max-width:899px){.mbar2{display:grid;grid-template-columns:110px 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:95;background:rgba(249,249,246,.96);backdrop-filter:blur(10px);border-top:1px solid rgba(36,52,46,.15);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
  .mbar2 a{display:flex;align-items:center;justify-content:center;gap:6px;height:46px;border-radius:99px;font:700 15px/1 'Noto Sans KR','Noto Sans CJK KR',sans-serif;background:#f4ce5a;color:#24342e}.mbar2 a.pri{background:#2f4a3b;color:#f3ead2}}
 a{color:inherit;text-decoration:none}@media(max-width:899px){.facts li .hl{display:inline!important;white-space:normal!important;margin-left:0!important;padding:0!important}}</style><style>
@@ -116,7 +116,7 @@ a{color:inherit;text-decoration:none}@media(max-width:899px){.facts li .hl{displ
   <h1 class="sh">더하지 않아서<br>정직합니다</h1>
   <div class="sub sh">꼭 필요한 치료만, 건강보험으로</div>
   <ul class="facts sans"><li><span class="hl">평일 오전 11시부터 저녁 9시까지 진료 <small>(휴진 시간 없음)</small></span></li><li>점심시간에도, 퇴근 후에도 진료 가능</li><li>스케일링부터 모든 진료 과정, 원장 직접</li></ul>
-  <div class="btns sans"><a class="pill btn2" href="fees.html">비급여<br>진료비 안내</a><a class="pill btn2" href="https://pf.kakao.com/_RGPWX" target="_blank" rel="noopener">카카오톡<br>상담하기</a><a class="pill btn1" href="https://map.naver.com/p/entry/place/1921024868?c=15.00,0,0,0,dh&amp;placePath=%2Fhome%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202612051309%26locale%3Dko%26svcName%3Dmap_pcv5" target="_blank" rel="noopener">예약하기</a></div>
+  <div class="btns sans"><a class="pill btn2" href="fees.html#s1b">비급여<br>진료비 안내</a><a class="pill btn2" href="https://pf.kakao.com/_RGPWX" target="_blank" rel="noopener">카카오톡<br>상담하기</a><a class="pill btn1" href="https://map.naver.com/p/entry/place/1921024868?c=15.00,0,0,0,dh&amp;placePath=%2Fhome%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202612051309%26locale%3Dko%26svcName%3Dmap_pcv5" target="_blank" rel="noopener">예약하기</a></div>
  </div>
  <div class="card sans"><h2 class="serif">건강보험 진료비, 미리 알려드려요</h2>
   <div class="row"><div><span>스케일링</span><b>2만 원 이내</b></div><i>진찰료 포함</i></div>
@@ -168,10 +168,10 @@ function draw(t){
 window.__draw=draw;
 window.__frame=function(t){draw(t*.55+3);window.__hlk(t)};
 if(!window.__manual){const t0=performance.now();(function loop(){window.__frame((performance.now()-t0)/1000);requestAnimationFrame(loop)})()}
-</script><script>(function(){function f(){if(innerWidth<900)return;var h=document.querySelector('.facts .hl'),b=document.querySelector('.btns');if(!h||!b)return;b.style.marginLeft='0';var hr=h.getBoundingClientRect(),br=b.getBoundingClientRect();b.style.marginLeft=(hr.left-52-br.left)+'px';b.style.width=(hr.width+103)+'px'}f();addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener('resize',f)})()</script><footer class="sfoot"><div class="w"><div class="br"><img src="img/logo-mark.png" alt=""><span>에스앤피 치과의원</span></div>
+</script><script>(function(){function f(){if(innerWidth<900)return;var h=document.querySelector('.facts .hl'),b=document.querySelector('.btns');if(!h||!b)return;b.style.marginLeft='0';var hr=h.getBoundingClientRect(),br=b.getBoundingClientRect();b.style.marginLeft=(hr.left-52-br.left)+'px';b.style.width=(hr.width+103)+'px'}f();addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener('resize',f)})()</script><footer class="sfoot"><div class="sw"><div class="sbr"><img src="img/logo-mark.png" alt=""><span>에스앤피 치과의원</span></div>
 <dl><dt>상호</dt><dd>S&amp;P 치과의원</dd><dt>주소</dt><dd>서울특별시 서초구 서초대로56길 22, 402호</dd><dt>사업자등록번호</dt><dd>639-09-03579</dd></dl>
-<div class="fl"><a href="treatment-notice.html">치료 후 주의사항</a><a href="story.html">기준과 원칙 · S&amp;P 이야기</a><a href="fees.html">비급여 진료비 안내</a><button type="button" data-sheet="cert">제증명 비용 안내</button><button type="button" data-sheet="feedback">feedback</button><button type="button" data-sheet="privacy"><b>개인정보처리방침</b></button></div>
-<div class="cp">© 2026 S&amp;P 치과의원. All rights reserved.</div></div></footer>
+<div class="sfl"><a href="treatment-notice.html">치료 후 주의사항</a><a href="story.html">기준과 원칙 · S&amp;P 이야기</a><a href="fees.html#s1b">비급여 진료비 안내</a><button type="button" data-sheet="cert">제증명 비용 안내</button><button type="button" data-sheet="feedback">feedback</button><button type="button" data-sheet="privacy"><b>개인정보처리방침</b></button></div>
+<div class="scp">© 2026 S&amp;P 치과의원. All rights reserved.</div></div></footer>
 <div class="sheet" id="sheet-cert" role="dialog" aria-modal="true" aria-label="제증명 비용 안내"><div class="dim"></div><div class="box"><button class="x" type="button" aria-label="닫기">×</button><h2>제증명 비용 안내</h2><p class="sub">발급에 필요한 비용입니다.</p>
 <table><caption>제증명</caption><thead><tr><th>항목</th><th style="text-align:right">비용</th></tr></thead><tbody><tr><td>진단서</td><td class="price">1,000원</td></tr><tr><td>진료의뢰서</td><td class="price">1,000원</td></tr><tr><td>진료 · 통원확인서</td><td class="price">1,000원</td></tr><tr><td>진료기록부 사본<small>1–5매 장당 1,000원 · 6매부터 장당 100원</small></td><td class="price">장당 1,000원 / 100원</td></tr></tbody></table></div></div>
 <div class="sheet" id="sheet-feedback" role="dialog" aria-modal="true" aria-label="feedback"><div class="dim"></div><div class="box"><button class="x" type="button" aria-label="닫기">×</button><h2>feedback</h2><p class="sub">보내 주신 분이 동의하시면, 의견과 병원의 답변을 이곳에 게시합니다.</p><div class="empty">아직 게시된 글이 없습니다.</div></div></div>
@@ -183,7 +183,7 @@ var t=document.getElementById('toTop');function f(){t.classList.toggle('on',(win
 addEventListener('scroll',f,{passive:true});f();
 t.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})});
 var b=document.querySelector('.burger'),n=document.querySelector('nav');if(b&&n)b.addEventListener('click',function(){n.classList.toggle('open')});
-document.querySelectorAll('[data-sheet]').forEach(function(x){x.addEventListener('click',function(){var s=document.getElementById('sheet-'+x.dataset.sheet);if(s)s.classList.add('on')})});
+document.querySelectorAll('[data-sheet]').forEach(function(x){x.addEventListener('click',function(e){e.preventDefault();var s=document.getElementById('sheet-'+x.dataset.sheet);if(s)s.classList.add('on')})});
 document.querySelectorAll('.sheet').forEach(function(s){s.querySelector('.x').onclick=s.querySelector('.dim').onclick=function(){s.classList.remove('on')}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.sheet.on').forEach(function(s){s.classList.remove('on')})});
 document.querySelectorAll('[data-copy]').forEach(function(x){x.addEventListener('click',function(e){e.preventDefault();var v=x.dataset.copy;var o=x.textContent;function ok(){x.textContent='복사되었습니다';setTimeout(function(){x.textContent=o},1500)}if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok);else{var a=document.createElement('textarea');a.value=v;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}})});
