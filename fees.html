@@ -520,6 +520,9 @@ nav.fx.open.iv .links a{border-top-color:rgba(36,52,46,.15)}
 .mbar2 a{height:44px!important;font-size:13.5px!important;padding:0 2px!important;white-space:nowrap}
 .facts li .hl{color:inherit!important;background:none!important}
 .hl:before,.hl:after{display:none!important}
+}@media(max-width:899px){
+.mbar2{background:rgba(8,20,13,.94)!important;border-top:1px solid rgba(230,201,138,.35)!important}
+.mbar2 a,.mbar2 a.pri{background-color:rgba(244,206,90,.27)!important;border:1px solid rgba(250,218,115,.78)!important;color:#f7f1e1!important;font-weight:500!important;background-image:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.04) 48%,rgba(0,0,0,.2) 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 5px rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.5)!important;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 }</style>
 <script>(function(){function go(){var n=document.querySelector('nav.fx'),b=document.querySelector('.burger');if(!n||!b||b.__m)return;b.__m=1;b.addEventListener('click',function(e){e.stopImmediatePropagation();e.preventDefault();n.classList.toggle('open')},true);n.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open')})})}
 if(document.readyState!=='loading')setTimeout(go,0);else document.addEventListener('DOMContentLoaded',function(){setTimeout(go,0)});window.addEventListener('load',go)})()</script>
